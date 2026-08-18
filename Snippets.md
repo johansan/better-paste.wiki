@@ -13,6 +13,8 @@ Copy any block below, open Settings → Better Paste → Custom processing → S
 - [Lists and spacing](#lists-and-spacing)
 - [Writing your own](#writing-your-own)
 
+<br>
+
 ## AI citations and references
 
 <br>
@@ -124,6 +126,8 @@ s/\[\^\d{1,3}\]//g
 
 From gino_m on the [Obsidian forum](https://forum.obsidian.md/t/regex-search-and-or-replace-in-current-file-extended/75494/2).
 
+<br>
+
 ## AI formatting
 
 <br>
@@ -180,6 +184,8 @@ s/[ \t]*[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}\
 ```
 
 It can leave a space at a line end, so pair it with [Remove spaces at line ends](#remove-spaces-at-line-ends). From GoSlowPoke168's [Clean AI Paste](https://github.com/goslowpoke168/obsidian-clean-ai-paste).
+
+<br>
 
 ## Links and images
 
@@ -261,6 +267,8 @@ s|\[(GitHub - ){0,1}([A-Za-z-\d)]+)\/([A-Za-z\d\-_.]+)(: [^\]]+){0,1}\]\(https:\
 
 From claremacrae in the [Apply Patterns examples](https://github.com/jglev/obsidian-apply-patterns-plugin/discussions/47).
 
+<br>
+
 ## HTML leftovers
 
 Some sites leave HTML behind in the converted markdown. Run these in this order: line breaks first, then comments, then remaining tags, then entities.
@@ -315,6 +323,8 @@ s/&amp;/&/g
 ```
 
 After lodash's [unescape](https://github.com/lodash/lodash/blob/4.17.21/lodash.js#L134).
+
+<br>
 
 ## Lists and spacing
 
@@ -380,6 +390,8 @@ s/(?<=\S) {2,}(?=\S)/ /g
 ```
 
 Adapted from [BalusC's answer](https://stackoverflow.com/a/1981366) on Stack Overflow.
+
+<br>
 
 ## Writing your own
 
