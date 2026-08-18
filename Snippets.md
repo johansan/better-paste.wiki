@@ -1,4 +1,4 @@
-26 snippets. Last updated: 2026-08-18
+24 snippets. Last updated: 2026-08-18
 
 Snippets run on everything you paste. Each one is a list of find and replace rules, one per line, and the patterns are JavaScript regular expressions. Put the name in a `#` comment at the top:
 
@@ -25,7 +25,7 @@ Copy any block below, open Settings → Better Paste → Custom processing, add 
 
 ### Remove Perplexity citations
 
-Perplexity has a copy button that strips citations, but it always copies the whole answer. Select part of it with the mouse instead and the citation markers come along. This removes them:
+Perplexity cites as it writes, and the numbered markers come along when you copy. This removes them:
 
 ```
 # Remove Perplexity citations
@@ -55,19 +55,6 @@ Keep the two rules in this order. A linked citation like `[3](https://example.co
 
 <br>
 
-### Remove source tags
-
-Perplexity sometimes writes the source name instead of a number, like `[wikipedia]`. This removes those tags. Put the names you see between the parentheses, separated by `|`:
-
-```
-# Remove source tags like [wikipedia]
-s/\[(wikipedia|reddit|youtube)\]//gi
-```
-
-`fact[wikipedia] more[Reddit] done` → `fact more done`
-
-<br>
-
 ### Remove Perplexity export citations
 
 Perplexity's markdown export uses scoped footnotes instead, like `[^1_2]`, with a reference list at the end:
@@ -90,33 +77,23 @@ From ckep1's [Perplexity chat exporter](https://github.com/ckep1/pplxport).
 
 <br>
 
-### Remove ChatGPT source markers
-
-ChatGPT answers can carry source markers like `【35†source】`:
-
-```
-# Remove ChatGPT source markers like 【35†source】
-s/【[^【】]*†[^【】]*】//g
-```
-
-`grew 12%【35†source】.` → `grew 12%.`
-
-Based on patterns shared by Foxalabs and others on the [OpenAI forum](https://community.openai.com/t/remove-35-source-from-assistant-response/581210).
-
-<br>
-
 ### Remove ChatGPT reference tags
 
-Answers that used web search sometimes leak internal reference tags into the copied text:
+Answers that used web search sometimes leak internal reference tags into the copied text. Some are visible, like `:contentReference[oaicite:3]{index=3}`, and some are citation runs wrapped in invisible private-use characters:
 
 ```
 # Remove ChatGPT reference tags
+
+# Remove visible tags like :contentReference[oaicite:3]{index=3}
 s/:{0,2}contentReference\[oaicite:\d+\]\{index=\d+\}//g
+
+# Remove invisible citation runs wrapped in U+E200 and U+E201
+s/[ \t]*\u{E200}[^\u{E201}]*\u{E201}//gu
 ```
 
 `Paris hosted them.:contentReference[oaicite:3]{index=3}` → `Paris hosted them.`
 
-From fwerner13's [normalize-chatgpt plugin](https://github.com/fwerner13/obsidian-normalize-chatgpt).
+The invisible runs read like `citeturn0search3` when something makes them visible. The first pattern comes from fwerner13's [normalize-chatgpt plugin](https://github.com/fwerner13/obsidian-normalize-chatgpt); the invisible markers are reported in [r/ChatGPT](https://www.reddit.com/r/ChatGPT/comments/1u6g56u/markdown_export_destroys_links_turns_them_into/).
 
 <br>
 
@@ -185,7 +162,7 @@ s/\\\(([\s\S]*?)\\\)/$$$1$$/g
 
 `Energy \( E = mc^2 \) and \[x+y\]` → `Energy $ E = mc^2 $ and $$x+y$$`
 
-The pattern comes from aqhours' [Latex2MathJax](https://github.com/aqhours/obsidian-Latex2MathJax) and GoSlowPoke168's [Clean AI Paste](https://github.com/goslowpoke168/obsidian-clean-ai-paste), two plugins built around exactly this conversion. The stacked dollar signs are on purpose: in a replacement, `$$` produces one literal `$`.
+The pattern comes from aqhours' [Latex2MathJax](https://github.com/aqhours/obsidian-Latex2MathJax) and GoSlowPoke168's [Clean AI Paste](https://github.com/goslowpoke168/obsidian-clean-ai-paste), two plugins built around exactly this conversion. The stacked dollar signs are on purpose: in a replacement, `$$` produces one literal `$`. Snippets see the whole paste, code blocks included, so a literal `\(` inside code converts too. Check the result the first time.
 
 <br>
 
@@ -210,12 +187,19 @@ This strips decorative emoji, the 🚀 and 🎯 kind that AI answers put in head
 
 ```
 # Remove emoji
-s/[ \t]*[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]+[ \t]*/ /gu
+
+# At the start of a line, with the space after it
+s/^[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u{20E3}\u{FE0F}\u{200D}]+[ \t]*//gmu
+
+# Everywhere else, with the space before it
+s/[ \t]*[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u{20E3}\u{FE0F}\u{200D}]+//gu
 ```
 
 `## 🚀 Getting started` → `## Getting started`
 
-It can leave a space at a line end, so pair it with [Remove spaces at line ends](#remove-spaces-at-line-ends). From GoSlowPoke168's [Clean AI Paste](https://github.com/goslowpoke168/obsidian-clean-ai-paste).
+`Done 🚀.` → `Done.`
+
+Symbols with a text meaning, like ⌘ and →, are kept. Adapted from GoSlowPoke168's [Clean AI Paste](https://github.com/goslowpoke168/obsidian-clean-ai-paste).
 
 <br>
 
