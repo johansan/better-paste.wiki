@@ -6,12 +6,14 @@ s/find/replace/flags
 
 Copy any block below, open Settings → Better Paste → Custom processing → Snippets, and press Import snippets.
 
-- [Remove Perplexity citations](#remove-perplexity-citations)
-- [Collapse blank lines](#collapse-blank-lines)
-- [Remove trailing spaces](#remove-trailing-spaces)
+- [AI citations and references](#ai-citations-and-references)
+- [AI formatting](#ai-formatting)
+- [Links and images](#links-and-images)
+- [HTML leftovers](#html-leftovers)
+- [Lists and spacing](#lists-and-spacing)
 - [Writing your own](#writing-your-own)
 
-## Remove Perplexity citations
+## AI citations and references
 
 Perplexity has a copy button that strips citations, but it always copies the whole answer. Select part of it with the mouse instead and the citation markers come along. This removes them:
 
@@ -46,7 +48,183 @@ Perplexity sometimes writes the source name instead of a number, like `[wikipedi
 s/\[(wikipedia|reddit|youtube)\]//gi
 ```
 
-## Collapse blank lines
+Perplexity's markdown export uses scoped footnotes instead, like `[^1_2]`, with a reference list at the end:
+
+```
+# Remove Perplexity export citations like [^1_2]
+s/\[\^\d+_\d+\]//g
+
+# Remove the Perplexity reference list
+s/^\[\^\d+_\d+\]:.*$\n?//gm
+```
+
+From ckep1's [Perplexity chat exporter](https://github.com/ckep1/pplxport).
+
+ChatGPT answers can carry source markers like `【35†source】`:
+
+```
+# Remove ChatGPT source markers like 【35†source】
+s/【[^【】]*†[^【】]*】//g
+```
+
+Based on patterns shared by Foxalabs and others on the [OpenAI forum](https://community.openai.com/t/remove-35-source-from-assistant-response/581210).
+
+Answers that used web search sometimes leak internal reference tags into the copied text:
+
+```
+# Remove ChatGPT reference tags
+s/:{0,2}contentReference\[oaicite:\d+\]\{index=\d+\}//g
+```
+
+From fwerner13's [normalize-chatgpt plugin](https://github.com/fwerner13/obsidian-normalize-chatgpt).
+
+Google AI Overviews wrap their citations in an extra pair of brackets, which Obsidian renders as a broken wikilink:
+
+```
+# Unwrap Google AI Overviews citations
+s/^\[(\[\d+\]\(.+\))\]$/$1/gm
+```
+
+From dawni on the [Obsidian forum](https://forum.obsidian.md/t/problem-with-google-search-ai-overviews-citation-links/117122/2).
+
+Academic text and markdown exports carry footnote markers like `[^12]`:
+
+```
+# Remove footnote markers like [^12]
+s/\[\^\d{1,3}\]//g
+```
+
+From gino_m on the [Obsidian forum](https://forum.obsidian.md/t/regex-search-and-or-replace-in-current-file-extended/75494/2).
+
+## AI formatting
+
+ChatGPT loves bold headings like `## **Overview**`. This unwraps them (one bold pair per heading):
+
+```
+# Remove bold from headings
+s/^(#{1,6} .*?)(?<!\\)\*\*([^\n]*?)(?<!\\)\*\*/$1$2/gm
+```
+
+From churnish on the [Obsidian forum](https://forum.obsidian.md/t/automatically-remove-bold-style-in-headings-with-regex/104193).
+
+ChatGPT writes math as `\( ... \)` and `\[ ... \]`, which Obsidian does not render. This converts both to dollar math:
+
+```
+# Convert ChatGPT block math to $$ ... $$
+s/\\\[([\s\S]*?)\\\]/$$$$$1$$$$/g
+
+# Convert ChatGPT inline math to $ ... $
+s/\\\(([\s\S]*?)\\\)/$$$1$$/g
+```
+
+The pattern comes from aqhours' [Latex2MathJax](https://github.com/aqhours/obsidian-Latex2MathJax) and GoSlowPoke168's [Clean AI Paste](https://github.com/goslowpoke168/obsidian-clean-ai-paste), two plugins built around exactly this conversion. The stacked dollar signs are on purpose: in a replacement, `$$` produces one literal `$`.
+
+LLMs sprinkle `---` between sections. This deletes those lines:
+
+```
+# Remove horizontal rule lines
+s/^[ \t]*---[ \t]*\n//gm
+```
+
+Two things to know: `---` also fences frontmatter, and a `---` directly under a line of text is a heading in Markdown. Both are rare in mid-answer copies, but check the result the first time. The idea comes from Lymnah's [Linter rule](https://github.com/platers/obsidian-linter/pull/1433) with the motivation that separators are "frequently inserted by ChatGPT and other LLMs".
+
+This strips decorative emoji, the 🚀 and 🎯 kind that AI answers put in headings:
+
+```
+# Remove emoji
+s/[ \t]*[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]+[ \t]*/ /gu
+```
+
+It can leave a space at a line end, so pair it with the snippet under Lists and spacing. From GoSlowPoke168's [Clean AI Paste](https://github.com/goslowpoke168/obsidian-clean-ai-paste).
+
+## Links and images
+
+This turns every markdown link into plain text, keeping the label:
+
+```
+# Convert links to plain text
+s/(?<!!)\[([^\]]+)\]\([^)]*\)/$1/g
+```
+
+Adapted from stiang's [remove-markdown](https://github.com/zuchka/remove-markdown).
+
+Same idea for images, keeping the alt text. Note that this removes the image before Better Paste can save it, so only use it where images are noise:
+
+```
+# Replace images with their alt text
+s/!\[([^\]]*)\]\([^)]*\)/$1/g
+```
+
+Also from [remove-markdown](https://github.com/zuchka/remove-markdown).
+
+Web copies often contain links with no text at all, like `[](#anchor)`:
+
+```
+# Remove empty links
+s/(?<!!)\[\]\([^)]*\)//g
+```
+
+Adapted from ratacat's [slurp-ai scraper](https://github.com/ratacat/slurp-ai).
+
+Documentation pages carry invisible self-link headings that survive the HTML conversion:
+
+```
+# Remove anchor-only headings from web clips
+s/^#{2,} \[\]\(.+#.+\)$\n+//gm
+```
+
+From siralmat in the [Apply Patterns examples](https://github.com/jglev/obsidian-apply-patterns-plugin/discussions/55).
+
+When a link's text is just the address again, this shortens the label to the bare domain and path:
+
+```
+# Shorten link labels that are bare addresses
+s|\[(https?://)?(www\.)?(.+?)/?\]\(|[$3](|g
+```
+
+Also from siralmat in the [Apply Patterns examples](https://github.com/jglev/obsidian-apply-patterns-plugin/discussions/55).
+
+Pasted GitHub links with fetched titles read like `GitHub - owner/repo: description`. This restyles them with the repo name in bold:
+
+```
+# Bold the repo name in GitHub links
+s|\[(GitHub - ){0,1}([A-Za-z-\d)]+)\/([A-Za-z\d\-_.]+)(: [^\]]+){0,1}\]\(https:\/\/github.com\/([A-Za-z-\d)]+)\/([A-Za-z\d\-_.]+)\/?\)|[$2/**$3**](https://github.com/$2/$3)$4|g
+```
+
+From claremacrae in the [Apply Patterns examples](https://github.com/jglev/obsidian-apply-patterns-plugin/discussions/47).
+
+## HTML leftovers
+
+Some sites leave HTML behind in the converted markdown. Run these in this order: line breaks first, then comments, then remaining tags, then entities.
+
+```
+# Convert br tags to line breaks
+s/<br\s*\/?>/\n/gi
+
+# Remove HTML comments
+s/<!--[\s\S]*?-->//g
+
+# Remove leftover HTML tags
+s|</?[a-z][a-z0-9]*(\s[^>]*)?/?>||gi
+```
+
+The tag rule keeps prose like `x < y` and autolinks like `<https://example.com>` intact. The first two come from highly voted Stack Overflow answers by [Polynomial](https://stackoverflow.com/a/8062434) and [Mike Samuel](https://stackoverflow.com/a/5654032); the tag rule is a tamer form of [nickf's answer](https://stackoverflow.com/a/822464).
+
+Escaped entities sometimes survive too. One snippet, six rules, and `&amp;` must stay last or it double-decodes:
+
+```
+# Decode HTML entities
+s/&nbsp;/ /g
+s/&lt;/</g
+s/&gt;/>/g
+s/&quot;/"/g
+s/&#39;/'/g
+s/&amp;/&/g
+```
+
+After lodash's [unescape](https://github.com/lodash/lodash/blob/4.17.21/lodash.js#L134).
+
+## Lists and spacing
 
 Text copied from a chat often arrives with runs of blank lines. This folds every run into one:
 
@@ -57,14 +235,39 @@ s/\n(?:[ \t]*\n){2,}/\n\n/g
 
 Want no blank lines at all? Use `s/\n(?:[ \t]*\n)+/\n/g` instead. Keep in mind that Markdown joins lines without a blank line between them into one paragraph.
 
-## Remove trailing spaces
-
 ```
 # Remove spaces at line ends
 s/[ \t]+$//gm
 ```
 
 The m flag makes $ match the end of every line instead of the end of the text.
+
+Word and Pandoc exports pad list markers with extra spaces:
+
+```
+# Fix spacing after list markers
+s/^(\s*([-*]|\d\.))\s{2,}/$1 /gm
+```
+
+From siralmat in the [Apply Patterns examples](https://github.com/jglev/obsidian-apply-patterns-plugin/discussions/55).
+
+Prefer dashes over asterisks for bullets:
+
+```
+# Use dashes for bullets
+s/^(\s*)\* /$1- /gm
+```
+
+Adapted from keathmilligan's [Paste Reformatter examples](https://github.com/keathmilligan/obsidian-paste-reformatter).
+
+Double spaces between words, without touching indentation:
+
+```
+# Collapse double spaces between words
+s/(?<=\S) {2,}(?=\S)/ /g
+```
+
+Adapted from [BalusC's answer](https://stackoverflow.com/a/1981366) on Stack Overflow.
 
 ## Writing your own
 
