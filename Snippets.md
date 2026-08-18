@@ -1,3 +1,5 @@
+29 snippets. Last updated: 2026-08-18
+
 Snippets are rules that run on everything you paste. Each rule is one line, written like sed:
 
 ```
