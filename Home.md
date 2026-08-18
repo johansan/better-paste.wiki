@@ -1,1 +1,3 @@
-Welcome to the better-paste wiki!
+Welcome to the Better Paste wiki!
+
+- [Snippets](Snippets): ready to use rules for the Custom processing section

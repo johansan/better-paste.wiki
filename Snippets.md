@@ -1,0 +1,74 @@
+Snippets are find and replace rules that run on everything you paste. Each rule is one line, written like sed:
+
+```
+s/find/replace/flags
+```
+
+Copy any block below, open Settings → Better Paste → Custom processing → Snippets, and press Import snippets.
+
+## Remove Perplexity citations
+
+Perplexity has a copy button that strips citations, but it always copies the whole answer. Select part of it with the mouse instead and the citation markers come along. This removes them:
+
+```
+# Remove Perplexity citations
+s|\[\d+\]\(https?://[^)]*\)||g
+s/\[\d+\]//g
+```
+
+Before:
+
+```
+The sky appears blue because of Rayleigh scattering[1][2]. The same
+effect turns sunsets red[3](https://example.com/source).
+```
+
+After:
+
+```
+The sky appears blue because of Rayleigh scattering. The same
+effect turns sunsets red.
+```
+
+The linked rule runs first for a reason. Run the plain rule first and [3](https://example.com/source) loses its [3] but keeps the address in your note.
+
+Some answers tag sources by name. Add the ones you see:
+
+```
+# Remove source tags
+s/\[(wikipedia|reddit|youtube)\]//gi
+```
+
+## Collapse blank lines
+
+Text copied from a chat often arrives with runs of blank lines. This folds every run into one:
+
+```
+# Collapse blank lines
+s/\n(?:[ \t]*\n){2,}/\n\n/g
+```
+
+Want no blank lines at all? Use `s/\n(?:[ \t]*\n)+/\n/g` instead. Keep in mind that Markdown joins lines without a blank line between them into one paragraph.
+
+## Remove trailing spaces
+
+```
+# Remove trailing spaces
+s/[ \t]+$//gm
+```
+
+The m flag makes $ match the end of every line instead of the end of the text.
+
+## Writing your own
+
+Rules are JavaScript regular expressions, applied to the whole pasted text from top to bottom.
+
+- Flags: g replaces every match, i ignores case, m makes ^ and $ work per line.
+- The delimiter after s is your choice. `s|http://|https://|g` avoids escaping slashes.
+- In the replacement, $1 inserts the first captured group, \n a newline, \t a tab.
+- Lines starting with // are comments.
+- A # line names the snippet when you import.
+
+Test your rules in the Try it box in settings, or in the [Better Paste playground on regex101](https://regex101.com/r/8sw6Xt/1). It opens with the citation pattern, a Perplexity sample, and the flavor set to JavaScript, which is the engine the plugin uses.
+
+Have a snippet others could use? Open an [issue](https://github.com/johansan/better-paste/issues) and I will add it here.
