@@ -35,9 +35,9 @@ The sky appears blue because of Rayleigh scattering. The same
 effect turns sunsets red.
 ```
 
-The linked rule runs first for a reason. Run the plain rule first and [3](https://example.com/source) loses its [3] but keeps the address in your note.
+Keep the rules in this order. A linked citation like `[3](https://example.com/source)` must be removed as a whole. With only the plain rule, `[3]` disappears and `(https://example.com/source)` stays in your note.
 
-Some answers tag sources by name. Add the ones you see:
+Perplexity sometimes writes the source name instead of a number, like `[wikipedia]`. This removes those tags. Put the names you see between the parentheses, separated by `|`:
 
 ```
 # Remove source tags
