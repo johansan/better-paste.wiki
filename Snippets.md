@@ -1,6 +1,6 @@
 26 snippets. Last updated: 2026-08-18
 
-Snippets are find and replace rules that run on everything you paste. A snippet can hold several rules, one per line, and find is a JavaScript regular expression. A `#` comment names the snippet:
+Snippets run on everything you paste. Each one is a list of find and replace rules, one per line, and the patterns are JavaScript regular expressions. Put the name in a `#` comment at the top:
 
 ```
 # Name of the snippet
@@ -8,7 +8,7 @@ s/find/replace/flags
 s/find/replace/flags
 ```
 
-Copy any block below, open Settings → Better Paste → Custom processing → Snippets, and press Import snippets. Want to try a rule first? Open the [Better Paste playground on regex101](https://regex101.com/r/8sw6Xt/1). In the examples, ⏎ marks a line break.
+Copy any block below, open Settings → Better Paste → Custom processing, add a snippet with the (+) button, and paste into the rules field. Want to try a rule first? Open the [Better Paste playground on regex101](https://regex101.com/r/8sw6Xt/1). In the examples, ⏎ marks a line break.
 
 - [AI citations and references](#ai-citations-and-references)
 - [AI formatting](#ai-formatting)
