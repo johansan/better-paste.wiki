@@ -16,8 +16,10 @@ Copy any block below, open Settings → Better Paste → Custom processing → S
 Perplexity has a copy button that strips citations, but it always copies the whole answer. Select part of it with the mouse instead and the citation markers come along. This removes them:
 
 ```
-# Remove Perplexity citations
+# Remove linked citations like [2](https://source)
 s|\[\d+\]\(https?://[^)]*\)||g
+
+# Remove plain citations like [1]
 s/\[\d+\]//g
 ```
 
@@ -35,12 +37,12 @@ The sky appears blue because of Rayleigh scattering. The same
 effect turns sunsets red.
 ```
 
-Keep the rules in this order. A linked citation like `[3](https://example.com/source)` must be removed as a whole. With only the plain rule, `[3]` disappears and `(https://example.com/source)` stays in your note.
+Keep the two snippets in this order. A linked citation like `[3](https://example.com/source)` must be removed as a whole. With only the plain rule, `[3]` disappears and `(https://example.com/source)` stays in your note.
 
 Perplexity sometimes writes the source name instead of a number, like `[wikipedia]`. This removes those tags. Put the names you see between the parentheses, separated by `|`:
 
 ```
-# Remove source tags
+# Remove source tags like [wikipedia]
 s/\[(wikipedia|reddit|youtube)\]//gi
 ```
 
@@ -49,7 +51,7 @@ s/\[(wikipedia|reddit|youtube)\]//gi
 Text copied from a chat often arrives with runs of blank lines. This folds every run into one:
 
 ```
-# Collapse blank lines
+# Collapse runs of blank lines into one
 s/\n(?:[ \t]*\n){2,}/\n\n/g
 ```
 
@@ -58,7 +60,7 @@ Want no blank lines at all? Use `s/\n(?:[ \t]*\n)+/\n/g` instead. Keep in mind t
 ## Remove trailing spaces
 
 ```
-# Remove trailing spaces
+# Remove spaces at line ends
 s/[ \t]+$//gm
 ```
 
