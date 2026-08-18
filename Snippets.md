@@ -1,4 +1,4 @@
-Snippets are find and replace rules that run on everything you paste. Each rule is one line, written like sed:
+Snippets are rules that run on everything you paste. Each rule is one line, written like sed:
 
 ```
 s/find/replace/flags
