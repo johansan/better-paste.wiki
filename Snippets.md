@@ -1,4 +1,4 @@
-29 snippets. Last updated: 2026-08-18
+26 snippets. Last updated: 2026-08-18
 
 Snippets are rules that run on everything you paste. Each rule is one line, written like sed:
 
@@ -26,6 +26,8 @@ Copy any block below, open Settings → Better Paste → Custom processing → S
 Perplexity has a copy button that strips citations, but it always copies the whole answer. Select part of it with the mouse instead and the citation markers come along. This removes them:
 
 ```
+# Remove Perplexity citations
+
 # Remove linked citations like [2](https://source)
 s|\[\d+\]\(https?://[^)]*\)||g
 
@@ -47,7 +49,7 @@ The sky appears blue because of Rayleigh scattering. The same
 effect turns sunsets red.
 ```
 
-Keep the two snippets in this order. A linked citation like `[3](https://example.com/source)` must be removed as a whole. With only the plain rule, `[3]` disappears and `(https://example.com/source)` stays in your note.
+Keep the two rules in this order. A linked citation like `[3](https://example.com/source)` must be removed as a whole. With only the plain rule, `[3]` disappears and `(https://example.com/source)` stays in your note.
 
 <br>
 
@@ -69,10 +71,12 @@ s/\[(wikipedia|reddit|youtube)\]//gi
 Perplexity's markdown export uses scoped footnotes instead, like `[^1_2]`, with a reference list at the end:
 
 ```
-# Remove Perplexity export citations like [^1_2]
+# Remove Perplexity export citations
+
+# Remove citations like [^1_2]
 s/\[\^\d+_\d+\]//g
 
-# Remove the Perplexity reference list
+# Remove the reference list at the end
 s/^\[\^\d+_\d+\]:.*$\n?//gm
 ```
 
@@ -168,10 +172,12 @@ From churnish on the [Obsidian forum](https://forum.obsidian.md/t/automatically-
 ChatGPT writes math as `\( ... \)` and `\[ ... \]`, which Obsidian does not render. This converts both:
 
 ```
-# Convert ChatGPT block math to $$ ... $$
+# Convert ChatGPT math to dollar math
+
+# Block math to $$ ... $$
 s/\\\[([\s\S]*?)\\\]/$$$$$1$$$$/g
 
-# Convert ChatGPT inline math to $ ... $
+# Inline math to $ ... $
 s/\\\(([\s\S]*?)\\\)/$$$1$$/g
 ```
 
@@ -454,8 +460,8 @@ Rules are JavaScript regular expressions, applied to the whole pasted text from 
 - Flags: g replaces every match, i ignores case, m makes ^ and $ work per line.
 - The delimiter after s is your choice. `s|http://|https://|g` avoids escaping slashes.
 - In the replacement, $1 inserts the first captured group, \n a newline, \t a tab.
-- Lines starting with // are comments.
-- A # line names the snippet when you import.
+- Lines starting with # or // are comments.
+- The first # comment names the snippet when you import it or paste it into the editor.
 
 Test your rules in the Try it box in settings, or in the [Better Paste playground on regex101](https://regex101.com/r/8sw6Xt/1). It opens with the citation pattern, a Perplexity sample, and the flavor set to JavaScript, which is the engine the plugin uses.
 
