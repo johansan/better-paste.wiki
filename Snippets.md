@@ -6,6 +6,11 @@ s/find/replace/flags
 
 Copy any block below, open Settings → Better Paste → Custom processing → Snippets, and press Import snippets.
 
+- [Remove Perplexity citations](#remove-perplexity-citations)
+- [Collapse blank lines](#collapse-blank-lines)
+- [Remove trailing spaces](#remove-trailing-spaces)
+- [Writing your own](#writing-your-own)
+
 ## Remove Perplexity citations
 
 Perplexity has a copy button that strips citations, but it always copies the whole answer. Select part of it with the mouse instead and the citation markers come along. This removes them:
