@@ -483,8 +483,6 @@ Before: [GitHub - noisetorch/NoiseTorch: Real-time microphone noise suppression 
 
 After: [noisetorch/NoiseTorch: Real-time microphone noise suppression on Linux.](https://github.com/noisetorch/NoiseTorch)
 
-The most wished-for title cleanup in [Auto Link Title's issue tracker](https://github.com/zolrath/obsidian-auto-link-title/issues/115).
-
 <br>
 
 ### Shorten X post titles
