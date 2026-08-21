@@ -1,6 +1,6 @@
 Welcome to the Better Paste wiki!
 
-- [Snippets](Snippets): ready to use rules for the Custom processing section
+- [Snippets](Snippets): ready to use rules for pasted text and link titles
 
 # Backlog
 
