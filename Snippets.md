@@ -1,4 +1,4 @@
-41 snippets. Last updated: 2026-08-20
+41 snippets. Last updated: 2026-08-21
 
 Better Paste has two kinds of snippets. Text snippets run on everything you paste. Link snippets rewrite the fetched page title when you paste a web address. Each snippet is a list of find and replace rules, one per line, and the patterns are JavaScript regular expressions. Put the name in a `#` comment at the top:
 
@@ -479,7 +479,9 @@ s#^\[GitHub - ([^\]]+) · GitHub\](\(https://github\.com/\S+\))$#[$1]$2#
 s#^\[([^\]]+) · GitHub\](\(https://github\.com/\S+\))$#[$1]$2#
 ```
 
-`[GitHub - noisetorch/NoiseTorch: Real-time microphone noise suppression on Linux. · GitHub](https://github.com/noisetorch/NoiseTorch)` → `[noisetorch/NoiseTorch: Real-time microphone noise suppression on Linux.](https://github.com/noisetorch/NoiseTorch)`
+Before: [GitHub - noisetorch/NoiseTorch: Real-time microphone noise suppression on Linux. · GitHub](https://github.com/noisetorch/NoiseTorch)
+
+After: [noisetorch/NoiseTorch: Real-time microphone noise suppression on Linux.](https://github.com/noisetorch/NoiseTorch)
 
 The most wished-for title cleanup in [Auto Link Title's issue tracker](https://github.com/zolrath/obsidian-auto-link-title/issues/115).
 
@@ -494,19 +496,11 @@ An X post title contains the entire tweet. This cuts the label at a word boundar
 s#^\[(?=[^\]]{90})(.{40,72})\s[^\]]{5,} / X\](\(https://(?:x|twitter)\.com/\S+\))$#[$1 … / X]$2#
 ```
 
-Before:
+Before: [Obsidian on X: "Obsidian is now free for work. Starting today, the Obsidian Commercial license is optional. Anyone can use Obsidian for work, for free. Nothing else is changing. No https://t.co/QprPdVZAWI" / X](https://x.com/obsdmd/status/1892586092882276352)
 
-```
-[Obsidian on X: "Obsidian is now free for work. Starting today, the Obsidian Commercial license is optional. Anyone can use Obsidian for work, for free. Nothing else is changing. No https://t.co/QprPdVZAWI" / X](https://x.com/obsdmd/status/1892586092882276352)
-```
+After: [Obsidian on X: "Obsidian is now free for work. Starting today, the … / X](https://x.com/obsdmd/status/1892586092882276352)
 
-After:
-
-```
-[Obsidian on X: "Obsidian is now free for work. Starting today, the … / X](https://x.com/obsdmd/status/1892586092882276352)
-```
-
-Titles under 90 characters stay whole. Prefer just the author? Use `s#^\[(.+?) (\S+) X: .+ / X\](\(https://(?:x|twitter)\.com/\S+\))$#[$1 $2 X]$3#` instead, which turns the same paste into `[Obsidian on X](https://x.com/obsdmd/status/1892586092882276352)`. The word between the name and X is localized ("on", "på", "auf"), so both rules accept any word there.
+Titles under 90 characters stay whole. Prefer just the author? Use `s#^\[(.+?) (\S+) X: .+ / X\](\(https://(?:x|twitter)\.com/\S+\))$#[$1 $2 X]$3#` instead, which turns the same paste into [Obsidian on X](https://x.com/obsdmd/status/1892586092882276352). The word between the name and X is localized ("on", "på", "auf"), so both rules accept any word there.
 
 <br>
 
@@ -517,7 +511,7 @@ Titles under 90 characters stay whole. Prefer just the author? Use `s#^\[(.+?) (
 s#^\[(.+) - YouTube\](\(https://(?:www\.|m\.)?(?:youtube\.com|youtu\.be)/\S+\))$#[$1]$2#
 ```
 
-`[Rick Astley - Never Gonna Give You Up (Official Video) - YouTube](https://www.youtube.com/watch?v=dQw4w9WgXcQ)` → `[Rick Astley - Never Gonna Give You Up (Official Video)](https://www.youtube.com/watch?v=dQw4w9WgXcQ)`
+[Rick Astley - Never Gonna Give You Up (Official Video) - YouTube](https://www.youtube.com/watch?v=dQw4w9WgXcQ) → [Rick Astley - Never Gonna Give You Up (Official Video)](https://www.youtube.com/watch?v=dQw4w9WgXcQ)
 
 The greedy `(.+)` means only the final ` - YouTube` goes, so dashes inside video titles survive.
 
@@ -532,9 +526,9 @@ Reddit appends the subreddit to the post title:
 s#^\[(.+) : r/[^\s\]]+\](\(https://(?:www\.|old\.)?reddit\.com/\S+\))$#[$1]$2#
 ```
 
-`[Obsidian sync between PC and iOS : r/ObsidianMD](https://www.reddit.com/r/ObsidianMD/comments/1003414/)` → `[Obsidian sync between PC and iOS](https://www.reddit.com/r/ObsidianMD/comments/1003414/)`
+[Obsidian sync between PC and iOS : r/ObsidianMD](https://www.reddit.com/r/ObsidianMD/comments/1003414/) → [Obsidian sync between PC and iOS](https://www.reddit.com/r/ObsidianMD/comments/1003414/)
 
-Rather keep the subreddit in front? Use `s#^\[(.+) : (r/[^\s\]]+)\](\(https://(?:www\.|old\.)?reddit\.com/\S+\))$#[$2: $1]$3#` for `[r/ObsidianMD: Obsidian sync between PC and iOS](...)`.
+Rather keep the subreddit in front? Use `s#^\[(.+) : (r/[^\s\]]+)\](\(https://(?:www\.|old\.)?reddit\.com/\S+\))$#[$2: $1]$3#` for [r/ObsidianMD: Obsidian sync between PC and iOS](https://www.reddit.com/r/ObsidianMD/comments/1003414/).
 
 <br>
 
@@ -552,7 +546,7 @@ s~^\[(.+) - Stack Overflow\](\(https://stackoverflow\.com/\S+\))$~[$1]$2~
 s~^\[[a-z0-9.#+-]{1,35} - (.+)\](\(https://stackoverflow\.com/questions/\S+\))$~[$1]$2~
 ```
 
-`[java - Why is processing a sorted array faster than an unsorted array? - Stack Overflow](https://stackoverflow.com/questions/11227809/)` → `[Why is processing a sorted array faster than an unsorted array?](https://stackoverflow.com/questions/11227809/)`
+[java - Why is processing a sorted array faster than an unsorted array? - Stack Overflow](https://stackoverflow.com/questions/11227809/) → [Why is processing a sorted array faster than an unsorted array?](https://stackoverflow.com/questions/11227809/)
 
 The `~` delimiter keeps the `#` in the tag pattern (think c#) out of the way. Asked for in [copy-as-markdown #125](https://github.com/yorkxin/copy-as-markdown/issues/125).
 
@@ -567,9 +561,9 @@ Every language edition appends its own name after a dash, and some add a tagline
 s#^\[(.+) [-–—] [^\]]+\](\(https://[a-z-]+\.(?:m\.)?wikipedia\.org/\S+\))$#[$1]$2#
 ```
 
-`[Obsidian (software) - Wikipedia](https://en.wikipedia.org/wiki/Obsidian_(software))` → `[Obsidian (software)](https://en.wikipedia.org/wiki/Obsidian_(software))`
+[Obsidian (software) - Wikipedia](https://en.wikipedia.org/wiki/Obsidian_(software)) → [Obsidian (software)](https://en.wikipedia.org/wiki/Obsidian_(software))
 
-`[Obsidiana - Wikipedia, la enciclopedia libre](https://es.wikipedia.org/wiki/Obsidiana)` → `[Obsidiana](https://es.wikipedia.org/wiki/Obsidiana)`
+[Obsidiana - Wikipedia, la enciclopedia libre](https://es.wikipedia.org/wiki/Obsidiana) → [Obsidiana](https://es.wikipedia.org/wiki/Obsidiana)
 
 The character class covers the hyphen, en dash and em dash the different editions use.
 
@@ -589,7 +583,9 @@ s#^\[Amazon\.com: (.+?)(?: : [^:\]]+)?\](\(https://www\.amazon\.com/\S+\))$#[$1]
 s#^\[(.+): [^:\]]+: [\dX]{10,13}: Amazon\.com: Books\](\(https://www\.amazon\.com/\S+\))$#[$1]$2#
 ```
 
-`[Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones: Clear, James: 9780735211292: Amazon.com: Books](https://www.amazon.com/dp/0735211299)` → `[Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones](https://www.amazon.com/dp/0735211299)`
+Before: [Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones: Clear, James: 9780735211292: Amazon.com: Books](https://www.amazon.com/dp/0735211299)
+
+After: [Atomic Habits: An Easy & Proven Way to Build Good Habits & Break Bad Ones](https://www.amazon.com/dp/0735211299)
 
 Shopping on another marketplace? Widen `www\.amazon\.com` to `www\.amazon\.\S+` and `Amazon\.com` to `Amazon\.[a-z.]+`. Amazon titles stay long even after cleaning, so pair this with [Truncate long titles](#truncate-long-titles).
 
@@ -602,7 +598,7 @@ Shopping on another marketplace? Widen `www\.amazon\.com` to `www\.amazon\.\S+` 
 s#^\[(.+) - npm\](\(https://www\.npmjs\.com/\S+\))$#[$1]$2#
 ```
 
-`[esbuild - npm](https://www.npmjs.com/package/esbuild)` → `[esbuild](https://www.npmjs.com/package/esbuild)`
+[esbuild - npm](https://www.npmjs.com/package/esbuild) → [esbuild](https://www.npmjs.com/package/esbuild)
 
 <br>
 
@@ -613,7 +609,7 @@ s#^\[(.+) - npm\](\(https://www\.npmjs\.com/\S+\))$#[$1]$2#
 s#^\[(.+) \| Hacker News\](\(https://news\.ycombinator\.com/\S+\))$#[$1]$2#
 ```
 
-`[Ask HN: What plugin cleans up pasted links? | Hacker News](https://news.ycombinator.com/item?id=39131093)` → `[Ask HN: What plugin cleans up pasted links?](https://news.ycombinator.com/item?id=39131093)`
+[Ask HN: What plugin cleans up pasted links? | Hacker News](https://news.ycombinator.com/item?id=39131093) → [Ask HN: What plugin cleans up pasted links?](https://news.ycombinator.com/item?id=39131093)
 
 <br>
 
@@ -627,7 +623,7 @@ s#^\[(.+) \| by [^\]]+\](\(https://(?:[\w-]+\.)?medium\.com/\S+\))$#[$1]$2#
 s#^\[(.+) \| Medium\](\(https://(?:[\w-]+\.)?medium\.com/\S+\))$#[$1]$2#
 ```
 
-`[Medium Titles, Subtitles, and Kickers | by Casey Botticello | Blogging Guide | Medium](https://medium.com/blogging-guide/medium-titles-ce28a5700487)` → `[Medium Titles, Subtitles, and Kickers](https://medium.com/blogging-guide/medium-titles-ce28a5700487)`
+[Medium Titles, Subtitles, and Kickers | by Casey Botticello | Blogging Guide | Medium](https://medium.com/blogging-guide/medium-titles-ce28a5700487) → [Medium Titles, Subtitles, and Kickers](https://medium.com/blogging-guide/medium-titles-ce28a5700487)
 
 <br>
 
@@ -638,7 +634,7 @@ s#^\[(.+) \| Medium\](\(https://(?:[\w-]+\.)?medium\.com/\S+\))$#[$1]$2#
 s#^\[(.+) \| MDN\](\(https://developer\.mozilla\.org/\S+\))$#[$1]$2#
 ```
 
-`[Array.prototype.map() - JavaScript | MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)` → `[Array.prototype.map() - JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)`
+[Array.prototype.map() - JavaScript | MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map) → [Array.prototype.map() - JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map)
 
 The technology name stays, which is useful context.
 
@@ -653,7 +649,7 @@ Post titles end in a comment count or the site name:
 s#^\[(.+) \| (?:[\d,.]+ comments|LinkedIn)\](\(https://(?:www\.)?linkedin\.com/\S+\))$#[$1]$2#
 ```
 
-`[Sam Browne on LinkedIn: The LinkedIn Comment Guide | 405 comments](https://www.linkedin.com/posts/sam-browne_guide)` → `[Sam Browne on LinkedIn: The LinkedIn Comment Guide](https://www.linkedin.com/posts/sam-browne_guide)`
+[Sam Browne on LinkedIn: The LinkedIn Comment Guide | 405 comments](https://www.linkedin.com/posts/sam-browne_guide) → [Sam Browne on LinkedIn: The LinkedIn Comment Guide](https://www.linkedin.com/posts/sam-browne_guide)
 
 <br>
 
@@ -666,7 +662,7 @@ Paper titles start with the bracketed id:
 s#^\[\[\d{4}\.\d{4,5}(?:v\d+)?\] (.+)\](\(https://arxiv\.org/\S+\))$#[$1]$2#
 ```
 
-`[[1706.03762] Attention Is All You Need](https://arxiv.org/abs/1706.03762)` → `[Attention Is All You Need](https://arxiv.org/abs/1706.03762)`
+[\[1706.03762\] Attention Is All You Need](https://arxiv.org/abs/1706.03762) → [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
 
 <br>
 
@@ -679,7 +675,7 @@ Substack publications live on their own domains, so this one matches the byline 
 s#^\[(.+) - by [A-Z][^\]]{1,40}\](\(https?://\S+\))$#[$1]$2#
 ```
 
-`[Why Substack is at a crossroads - by Casey Newton](https://www.platformer.news/why-substack-is-at-a-crossroads/)` → `[Why Substack is at a crossroads](https://www.platformer.news/why-substack-is-at-a-crossroads/)`
+[Why Substack is at a crossroads - by Casey Newton](https://www.platformer.news/why-substack-is-at-a-crossroads/) → [Why Substack is at a crossroads](https://www.platformer.news/why-substack-is-at-a-crossroads/)
 
 Any title ending in `- by Someone` matches, whatever the site, so check the result now and then.
 
@@ -701,7 +697,7 @@ s#^\[(.{10,}) \| [A-Z][^|\]]{1,29}\](\(https?://\S+\))$#[$1]$2#
 s#^\[(.{10,}) [–—] [A-Z][^–—\]]{1,29}\](\(https?://\S+\))$#[$1]$2#
 ```
 
-`[Why Obsidian will outlast the AI note wave | The Verge](https://www.theverge.com/example)` → `[Why Obsidian will outlast the AI note wave](https://www.theverge.com/example)`
+[Why Obsidian will outlast the AI note wave | The Verge](https://www.theverge.com/example) → [Why Obsidian will outlast the AI note wave](https://www.theverge.com/example)
 
 The spaced pipe, en dash and em dash almost never appear inside a real title, so these two are safe to leave on.
 
@@ -716,7 +712,7 @@ The plain hyphen version needs more care, because real titles contain hyphens to
 s#^\[(.{10,}) - (?:(?:The )?[A-Z][\w.&'’]*(?: [A-Z][\w.&'’]*){0,3})\](\(https?://\S+\))$#[$1]$2#
 ```
 
-`[Better Paste cleans everything - The Verge](https://www.theverge.com/example)` → `[Better Paste cleans everything](https://www.theverge.com/example)`
+[Better Paste cleans everything - The Verge](https://www.theverge.com/example) → [Better Paste cleans everything](https://www.theverge.com/example)
 
 It only strips a short capitalized tail, so `My trip to Japan - part 2` keeps its ending. A title that happens to end in a name, like `Yesterday - The Beatles`, still loses it. Switch this one on with that in mind.
 
@@ -729,7 +725,9 @@ It only strips a short capitalized tail, so `My trip to Japan - part 2` keeps it
 s#^\[(?=[^\]]{96})(.{60,80})\s[^\]]{5,}\](\(https?://\S+\))$#[$1 …]$2#
 ```
 
-`[Amazon.com: Apple AirPods Pro 2 Wireless Earbuds, Active Noise Cancellation, Transparency Mode, Personalized Spatial Audio, USB-C Charging : Electronics](https://www.amazon.com/dp/B0D1XD1ZV3)` → `[Amazon.com: Apple AirPods Pro 2 Wireless Earbuds, Active Noise Cancellation, …](https://www.amazon.com/dp/B0D1XD1ZV3)`
+Before: [Amazon.com: Apple AirPods Pro 2 Wireless Earbuds, Active Noise Cancellation, Transparency Mode, Personalized Spatial Audio, USB-C Charging : Electronics](https://www.amazon.com/dp/B0D1XD1ZV3)
+
+After: [Amazon.com: Apple AirPods Pro 2 Wireless Earbuds, Active Noise Cancellation, …](https://www.amazon.com/dp/B0D1XD1ZV3)
 
 Labels up to 95 characters stay whole. Longer ones are cut at a word boundary around 80 characters, with an ellipsis. Requested often enough that Auto Link Title made it a setting, see [#75](https://github.com/zolrath/obsidian-auto-link-title/issues/75).
 
